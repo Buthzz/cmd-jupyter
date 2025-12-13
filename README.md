@@ -1,197 +1,104 @@
-# Panduan Komprehensif untuk Membuat dan Menerbitkan Buku Jupyter
+# Panduan Tugas/Catatan Matematika Diskret 📘✨
 
-## Pendahuluan
+Halo! Ini adalah panduan **super simpel** buat kamu yang baru masuk Teknik Informatika dan **belum paham coding sama sekali**.
 
-Panduan ini akan memandu Anda dalam membuat, membuat, dan menerbitkan Jupyter Book, yang merupakan alat yang ampuh untuk membuat buku dan dokumen yang indah dan berkualitas publikasi dari berbagai jenis konten, termasuk Markdown dan Jupyter Notebook.
+Repo ini gunanya untuk bikin laporan atau catatan kuliah Matematika Diskret jadi website buku yang keren (Jupyter Book). Gak perlu jago coding, cukup ikuti langkah-langkah ini.
 
-## Prasyarat
+---
 
-Sebelum memulai, pastikan Anda telah menginstal aplikasi berikut ini:
-- Python (disarankan versi 10 atau yang lebih baru)
-- pip (pengelola paket Python)
-- Git (sistem kontrol versi)
+## 🛠️ Persiapan (Download Dulu)
 
-## Penyiapan dan Instalasi
+Sebelum mulai, pastikan di laptopmu sudah terpasang alat-alat ini. Kalau belum, download dan install dulu ya (klik linknya):
 
-### Langkah 1: Instal Jupyter Book
+1.  **[Python](https://www.python.org/downloads/)** (Download versi terbaru, waktu install **JANGAN LUPA CENTANG "Add Python to PATH"**).
+2.  **[Git](https://git-scm.com/downloads)** (Download dan Next-Next aja mpai selesai).
+3.  **[VS Code](https://code.visualstudio.com/)** (Tempat ngetik yang enak).
 
-Buka terminal atau command prompt dan jalankan perintah berikut:
+---
 
-```bash
-pip install -U jupyter-book
+## 🚀 Cara Mulai (Cuma Sekali Aja)
+
+Buka aplikasi **Command Prompt (CMD)** atau terminal di VS Code, lalu ketik perintah ini satu per satu (tekan Enter setelah setiap baris):
+
+1.  **Install Alat Pembukuan:**
+    ```bash
+    pip install -U jupyter-book
+    ```
+
+2.  **Install Alat Upload (Github Pages):**
+    ```bash
+    pip install ghp-import
+    ```
+
+Sip! Laptopmu sudah siap tempur.
+
+---
+
+## ✍️ Cara Ngerjain Tugas
+
+Alurnya cuma 3 langkah: **Tulis** -> **Daftarkan** -> **Bangun**.
+
+### 1. Tulis Materi
+Buka folder `materi` di VS Code. Buat file baru dengan akhiran `.md` (misalnya `logika.md`). 
+Isi dengan catatanmu. **Wajib** pakai tanda pagar `#` di baris paling atas untuk judul.
+
+Contoh isi file `logika.md`:
+```markdown
+# LOGIKA PROPOSISI
+
+Ini adalah catatan tentang logika...
 ```
 
-Perintah ini akan menginstal versi terbaru dari Jupyter Book dan memperbarui instalasi yang sudah ada.
+### 2. Daftarkan di Daftar Isi (`_toc.yml`)
+Supaya tulisanmu muncul di menu website, kamu harus "mendaftarkannya".
+Buka file `_toc.yml` di dalam folder `materi`, lalu tambahkan nama filemu di bawah `chapters:`.
 
-### Langkah 2: Membuat Proyek Buku Baru
-
-Buat sebuah proyek buku baru bernama “materi” (Anda dapat mengganti “materi” dengan nama proyek yang Anda inginkan):
-
-```bash
-jupyter-book create materi
-```
-
-#### Struktur Proyek
-
-Setelah dibuat, proyek Anda akan memiliki struktur sebagai berikut:
-
-```
-materi/
-├── _config.yml # Pengaturan konfigurasi untuk buku Anda
-├── _toc.yml # Konfigurasi daftar isi
-├── intro.md # Halaman pengantar
-├── logo.png # Logo proyek opsional
-├── markdown-notebooks.md
-├── markdown.md
-├── notebooks.ipynb # Contoh buku catatan Jupyter
-├── references.bib # File bibliografi opsional
-└── requirements.txt # Ketergantungan proyek
-```
-
-### Langkah 3: Mengkonfigurasi Daftar Isi (_toc.yml)
-
-Edit file `_toc.yml` untuk menentukan struktur buku Anda:
-
+Contoh:
 ```yaml
 format: jb-book
 root: intro
-bab:
+chapters:
   - file: markdown
   - file: notebooks
-  - file: markdown-notebooks
+  - file: logika  <-- Tambahkan ini (tanpa .md)
 ```
 
-#### Menambahkan Bab Baru
-
-Ketika Anda menambahkan berkas markdown baru (misalnya, `himpunan.md`), sertakan berkas tersebut di dalam `_toc.yml`:
-
-```yaml
-format: jb-book
-root: intro
-bab:
-  - file: markdown
-  - file: notebooks
-  - berkas: markdown-notebooks
-  - berkas: himpunan
-```
-
-**Tips Penulisan yang Penting:**
-- Selalu mulai berkas markdown baru dengan judul tingkat atas (#) yang menjelaskan bab tersebut dan sekaligus menampilkan nama materi di daftar isi
-- Contoh:
-  ``` penurunan harga
-  # HIMPUNAN
-
-  ## Identitas Himpunan
-  Sisa dari konten Anda...
-  ```
-
-## Membangun Buku Anda
-
-### Membangun Versi HTML
-
-Untuk menghasilkan halaman HTML untuk notebooks Anda:
+### 3. Bangun (Build) Websitenya
+Supaya jadi tampilan web, ketik ini di terminal:
 
 ```bash
 jupyter-book build materi
 ```
 
-Keluarannya akan terlihat seperti:
-```
-Selesai membuat HTML untuk buku.
-Halaman HTML buku Anda ada di sini:
-    materi/_build/html/
-Anda dapat melihat buku Anda dengan membuka:
-    materi/_build/html/index.html
-```
+Kalau sukses, file webnya ada di folder `materi/_build/html/index.html`. Buka file itu di Chrome/Edge buat liat hasilnya.
 
-### Mempratinjau Buku Anda
+---
 
-Anda dapat melihat pratinjau HTML yang telah dibuat dengan:
-1. Mengklik dua kali file `index.html` di folder lokal Anda
-2. Membuka file tersebut di browser web dengan menggunakan jalur lengkap (misalnya, `file://path/to/materi/_build/html/index.html`)
+## 🌐 Cara Upload Online (Biar Bisa Dikumpul)
 
-### Memaksakan membuat file html Ulang Secara Menyeluruh
+Kalau sudah selesai dan mau dikumpulin linknya:
 
-Jika Anda ingin membangun ulang semua halaman, bahkan halaman yang tidak berubah:
+1.  **Simpan ke Github (Save):**
+    ```bash
+    git add .
+    git commit -m "update tugas matematika diskret"
+    git push
+    ```
 
-```bash
-jupyter-book build --all materi/
-```
+2.  **Jadikan Website (Deploy):**
+    Ketik ini biar jadi link website yang bisa dibuka dosen:
+    ```bash
+    ghp-import -n -p -f materi/_build/html
+    ```
 
-## Kontrol Versi dan Integrasi GitHub
+Tunggu 1-2 menit. Website kamu biasanya bakal muncul di: `https://username-kamu.github.io/nama-repo-kamu/`
 
-### Menyimpan dan Melakukan Perubahan
+---
 
-Gunakan Git untuk melacak dan menyimpan perubahan proyek Anda:
+## 💡 Tips Anti Pusing
 
-```bash
-# menambahkan semua perubahan
-git tambahkan .
+- **Judul Gak Muncul?** Cek file `.md` kamu, baris paling atas harus ada `# JUDUL BESAR`.
+- **Daftar Isi Gak Berubah?** Jangan lupa edit `_toc.yml`.
+- **Error Aneh?** Coba ketik `jupyter-book build --all materi` buat bangun ulang semuanya dari awal.
 
-# Melakukan komit perubahan dengan pesan lengkap
-git commit -m “Menambahkan bab baru tentang himpunan”
-
-# Meunggah ke repositori github
-git push
-```
-Lakukan ini untuk menyimpan file ke github. Jaga jaga codespaces jika hilang/tidak sengaja terhapus
-
-### Menerbitkan ke Halaman GitHub
-
-#### Prasyarat
-Instal `ghp-import`:
-```bash
-pip install ghp-import
-```
-
-#### Langkah-langkah Penerapan
-
-1. Arahkan ke direktori buku Anda:
-```bash
-cd materi
-```
-
-2. Deployment ke Halaman GitHub Pages:
-```bash
-ghp-import -n -p -f _build/html
-```
-
-Catatan Deployment:** **Catatan Deployment
-- Tunggu 1-5 menit untuk proses menjadi website online
-- Periksa hasil website di bagian “Deployment” repositori GitHub Anda
-- Tanda centang hijau menandakan deployment berhasil
-
-## Pemecahan Masalah
-
-### Daftar Isi Tidak Diperbarui
-Jika perubahan pada `_toc.yml` tidak tercermin, coba:
-```bash
-jupyter-book build --all materi
-```
-
-### Tantangan Umum
-- Setiap lingkungan mungkin memiliki kesalahan yang unik
-- Jika Anda mengalami masalah, pertimbangkan:
-  1. Memeriksa versi Python dan pip Anda
-  2. Memastikan semua dependensi telah terinstal
-  3. Memverifikasi file dan konfigurasi file
-
-## Sumber Daya Tambahan
-
-- Dokumentasi Buku Resmi Jupyter: https://jupyterbook.org/
-- Repositori GitHub: -
-
-## Kontribusi
-
-- Dibuat oleh: @Buthzz
-- Kontribusi diterima! Silakan kirimkan permintaan penarikan
-- Jangan lupa untuk membintangi repositori saya jika kamu merasa terbantu
-
-## Kiat-kiat Akhir
-
-1. Baca dokumentasi dengan seksama
-2. Jangan menyalin-tempel secara membabi buta!
-3. Pahami setiap langkah
-4. Berlatih dan bereksperimen
-
-Selamat membuat catatan materi! 📘✨
+Semangat belajarnya! Kalau bingung, tanya temen atau Google ya. 🚀
